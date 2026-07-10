@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<!-- saved from url=(0084)file:///Users/xuq001/Downloads/FAR1018_Gruppeoppgave_Bakterielt_Arvemateriale_1.html -->
+<html lang="no"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAR1018 — Bakterielt Arvemateriale: Gruppediskusjon</title>
+<style>
+  :root{
+    --navy:#1f3547;
+    --teal:#2a7f7e;
+    --teal-light:#e6f3f2;
+    --berry:#7a2048;
+    --berry-light:#f6e9ee;
+    --gold:#c9932b;
+    --gold-light:#fbf3e2;
+    --grey-bg:#f4f6f7;
+    --card-bg:#ffffff;
+    --text:#26333d;
+    --muted:#5c6b73;
+    --correct:#1f7a4d;
+    --correct-bg:#e5f5ec;
+    --wrong:#a3273f;
+    --wrong-bg:#fbe9ec;
+    --border:#dbe3e6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:Calibri, "Segoe UI", Arial, sans-serif;
+    background:var(--grey-bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(120deg, var(--navy), var(--teal));
+    color:#fff;
+    padding:36px 24px 28px;
+    text-align:center;
+  }
+  header .eyebrow{
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    opacity:0.85;
+    font-weight:600;
+  }
+  header h1{
+    font-family:Cambria, Georgia, serif;
+    font-size:32px;
+    margin:8px 0 6px;
+  }
+  header p{
+    max-width:720px;
+    margin:0 auto;
+    font-size:15px;
+    opacity:0.92;
+  }
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:28px 18px 80px;
+  }
+  .intro-card{
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-left:6px solid var(--teal);
+    border-radius:10px;
+    padding:20px 24px;
+    margin-bottom:28px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  }
+  .intro-card h2{
+    font-family:Cambria, Georgia, serif;
+    color:var(--navy);
+    margin-top:0;
+    font-size:19px;
+  }
+  .intro-card ul{margin:8px 0 0; padding-left:20px;}
+  .intro-card li{margin-bottom:6px; font-size:14.5px;}
+  .setup-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .setup-row label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--navy);
+    display:block;
+    margin-bottom:4px;
+  }
+  .setup-row input{
+    padding:8px 10px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    font-size:14px;
+    font-family:inherit;
+    width:220px;
+  }
+  .progress-bar-outer{
+    background:#e2e8ea;
+    border-radius:20px;
+    height:10px;
+    overflow:hidden;
+    margin:18px 0 4px;
+  }
+  .progress-bar-inner{
+    background:linear-gradient(90deg, var(--teal), var(--gold));
+    height:100%;
+    width:0%;
+    transition:width .3s ease;
+  }
+  .progress-label{
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:right;
+  }
+  .qcard{
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:22px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  }
+  .qcard-head{
+    background:var(--navy);
+    color:#fff;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .qnum{
+    background:var(--gold);
+    color:var(--navy);
+    font-weight:800;
+    font-size:14px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .qtag{
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    background:rgba(255,255,255,0.15);
+    padding:3px 10px;
+    border-radius:12px;
+    margin-left:auto;
+  }
+  .qbody{padding:18px 22px 20px;}
+  .qlead{
+    background:var(--berry-light);
+    border-left:4px solid var(--berry);
+    padding:10px 14px;
+    border-radius:6px;
+    font-size:13.5px;
+    color:var(--berry);
+    margin-bottom:14px;
+    font-style:italic;
+  }
+  .qstem{
+    font-size:16px;
+    font-weight:600;
+    color:var(--text);
+    margin-bottom:14px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+    transition:background .15s, border-color .15s;
+    font-size:14.5px;
+  }
+  .option:hover{background:var(--teal-light); border-color:var(--teal);}
+  .option input{margin-top:3px; flex-shrink:0;}
+  .option.selected{background:var(--teal-light); border-color:var(--teal);}
+  .option-letter{
+    font-weight:700;
+    color:var(--navy);
+    flex-shrink:0;
+  }
+  .discuss-btn{
+    margin-top:16px;
+    background:var(--berry);
+    color:#fff;
+    border:none;
+    padding:9px 18px;
+    border-radius:20px;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity .15s;
+  }
+  .discuss-btn:hover{opacity:0.88;}
+  .feedback{
+    display:none;
+    margin-top:16px;
+    border-top:1px dashed var(--border);
+    padding-top:16px;
+  }
+  .feedback.shown{display:block;}
+  .feedback-summary{
+    font-weight:700;
+    padding:10px 14px;
+    border-radius:8px;
+    margin-bottom:12px;
+    font-size:14.5px;
+  }
+  .feedback-summary.correct{background:var(--correct-bg); color:var(--correct);}
+  .feedback-summary.wrong{background:var(--wrong-bg); color:var(--wrong);}
+  .feedback-summary.none{background:var(--gold-light); color:#8a6314;}
+  .altbox{
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 14px;
+    margin-bottom:8px;
+    font-size:13.5px;
+  }
+  .altbox.right{border-left:5px solid var(--correct); background:var(--correct-bg);}
+  .altbox.wrong{border-left:5px solid var(--wrong); background:#fff;}
+  .altbox b{color:var(--navy);}
+  footer{
+    max-width:920px;
+    margin:0 auto 60px;
+    padding:0 18px;
+  }
+  .submit-card{
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-left:6px solid var(--gold);
+    border-radius:10px;
+    padding:22px 24px;
+    text-align:center;
+  }
+  .submit-card h2{
+    font-family:Cambria, Georgia, serif;
+    color:var(--navy);
+    margin-top:0;
+  }
+  .send-btn{
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:24px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .send-btn:hover{background:var(--navy);}
+  .small-note{
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">FAR1018 · Nord Universitet</div>
+  <h1>Bakterielt Arvemateriale</h1>
+
+</header>
+
+<div class="wrap">
+
+  <div class="intro-card">
+    <h2>Slik gjør dere det</h2>
+    <ul>
+      <li>Hvert spørsmål har et <b>diskusjonsledd</b> (kursiv) — snakk gjennom dette først, uten å se på svaralternativene ennå om mulig.</li>
+      <li>Bli enige om ett svar som gruppe, marker det, og trykk <b>"Vis fasit og forklaring"</b>.</li>
+      <li>Fasiten forklarer <b>alle fire alternativer</b> — bruk dette til å sjekke hvorfor de andre er feil.</li>
+      <li>Til slutt: trykk "Send svar til foreleser" for å sende en oppsummering av gruppens valg.</li>
+    </ul>
+    <div class="setup-row">
+      <div>
+        <label for="groupname">Gruppenavn / medlemmer</label>
+        <input type="text" id="groupname" placeholder="F.eks. Gruppe 3: Ola, Kari, ...">
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 av 10 besvart</div>
+
+  <div id="questions"><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">1</div>
+      <div>Spørsmål 1 av 10</div>
+      <div class="qtag">Kromosom</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Hva vet dere om hvordan DNA er organisert inne i en bakteriecelle, sammenlignet med i en menneskecelle?</div>
+      <div class="qstem">Hva kjennetegner det bakterielle kromosomet hos de fleste bakterier?</div>
+      <div class="options">
+    <label class="option" id="opt-0-0">
+      <input type="radio" name="q0" value="0" onchange="selectOption(0, 0)">
+      <span class="option-letter">A.</span>
+      <span>Lineært, pakket med histoner, ligger i en membranbundet kjerne</span>
+    </label>
+  
+    <label class="option" id="opt-0-1">
+      <input type="radio" name="q0" value="1" onchange="selectOption(0, 1)">
+      <span class="option-letter">B.</span>
+      <span>Sirkulært, dobbelttrådet DNA, superkveilet, ligger fritt i cytoplasma (nukleoid) uten kjernemembran</span>
+    </label>
+  
+    <label class="option" id="opt-0-2">
+      <input type="radio" name="q0" value="2" onchange="selectOption(0, 2)">
+      <span class="option-letter">C.</span>
+      <span>Består av RNA og finnes kun i ribosomene</span>
+    </label>
+  
+    <label class="option" id="opt-0-3">
+      <input type="radio" name="q0" value="3" onchange="selectOption(0, 3)">
+      <span class="option-letter">D.</span>
+      <span>Lineært og alltid identisk hos alle bakteriearter</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(0)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-0"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">2</div>
+      <div>Spørsmål 2 av 10</div>
+      <div class="qtag">Plasmider</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Utover selve kromosomet — vet dere om bakterier kan ha annet DNA også? Hva kan det brukes til?</div>
+      <div class="qstem">Hva er et plasmid?</div>
+      <div class="options">
+    <label class="option" id="opt-1-0">
+      <input type="radio" name="q1" value="0" onchange="selectOption(1, 0)">
+      <span class="option-letter">A.</span>
+      <span>Et lite, ofte sirkulært DNA-molekül atskilt fra kromosomet, som kan replikere uavhengig og bære tilleggsgener (f.eks. resistensgener)</span>
+    </label>
+  
+    <label class="option" id="opt-1-1">
+      <input type="radio" name="q1" value="1" onchange="selectOption(1, 1)">
+      <span class="option-letter">B.</span>
+      <span>Den delen av kromosomet som koder for ribosomale proteiner</span>
+    </label>
+  
+    <label class="option" id="opt-1-2">
+      <input type="radio" name="q1" value="2" onchange="selectOption(1, 2)">
+      <span class="option-letter">C.</span>
+      <span>Et protein som pakker bakterielt DNA</span>
+    </label>
+  
+    <label class="option" id="opt-1-3">
+      <input type="radio" name="q1" value="3" onchange="selectOption(1, 3)">
+      <span class="option-letter">D.</span>
+      <span>Et virus som alltid dreper bakterien det infiserer</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(1)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-1"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">3</div>
+      <div>Spørsmål 3 av 10</div>
+      <div class="qtag">Horisontal genoverføring</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Hvordan tror dere en bakterie kan få 'nye egenskaper' — for eksempel resistens — uten at det skjer via vanlig celledeling (foreldre til avkom)?</div>
+      <div class="qstem">Hva kalles overføring av genetisk materiale mellom bakterier som ikke er mor-datter (dvs. ikke via vanlig celledeling)?</div>
+      <div class="options">
+    <label class="option" id="opt-2-0">
+      <input type="radio" name="q2" value="0" onchange="selectOption(2, 0)">
+      <span class="option-letter">A.</span>
+      <span>Vertikal genoverføring</span>
+    </label>
+  
+    <label class="option" id="opt-2-1">
+      <input type="radio" name="q2" value="1" onchange="selectOption(2, 1)">
+      <span class="option-letter">B.</span>
+      <span>Horisontal genoverføring</span>
+    </label>
+  
+    <label class="option" id="opt-2-2">
+      <input type="radio" name="q2" value="2" onchange="selectOption(2, 2)">
+      <span class="option-letter">C.</span>
+      <span>Translasjon</span>
+    </label>
+  
+    <label class="option" id="opt-2-3">
+      <input type="radio" name="q2" value="3" onchange="selectOption(2, 3)">
+      <span class="option-letter">D.</span>
+      <span>Replikasjon</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(2)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-2"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">4</div>
+      <div>Spørsmål 4 av 10</div>
+      <div class="qtag">Konjugasjon</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Se for dere to bakterieceller som fysisk kobles sammen med en liten 'bro'. Hva slags DNA tror dere overføres, og hva kalles broen?</div>
+      <div class="qstem">Hva karakteriserer konjugasjon som mekanisme for genoverføring?</div>
+      <div class="options">
+    <label class="option" id="opt-3-0">
+      <input type="radio" name="q3" value="0" onchange="selectOption(3, 0)">
+      <span class="option-letter">A.</span>
+      <span>Opptak av fritt DNA fra omgivelsene av en 'kompetent' celle</span>
+    </label>
+  
+    <label class="option" id="opt-3-1">
+      <input type="radio" name="q3" value="1" onchange="selectOption(3, 1)">
+      <span class="option-letter">B.</span>
+      <span>Overføring av DNA via en bakteriofag som pakker inn bakterielt DNA</span>
+    </label>
+  
+    <label class="option" id="opt-3-2">
+      <input type="radio" name="q3" value="2" onchange="selectOption(3, 2)">
+      <span class="option-letter">C.</span>
+      <span>Direkte overføring av plasmid-DNA (f.eks. F-plasmid) fra en donorcelle til en mottakercelle via en pilus</span>
+    </label>
+  
+    <label class="option" id="opt-3-3">
+      <input type="radio" name="q3" value="3" onchange="selectOption(3, 3)">
+      <span class="option-letter">D.</span>
+      <span>Spontan mutasjon i kromosomalt DNA under replikasjon</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(3)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-3"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">5</div>
+      <div>Spørsmål 5 av 10</div>
+      <div class="qtag">Transformasjon</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Hva om en bakteriecelle dør og sprekker — kan naboceller 'plukke opp' DNA-biter fra omgivelsene?</div>
+      <div class="qstem">Hvilket utsagn beskriver transformasjon korrekt?</div>
+      <div class="options">
+    <label class="option" id="opt-4-0">
+      <input type="radio" name="q4" value="0" onchange="selectOption(4, 0)">
+      <span class="option-letter">A.</span>
+      <span>Alle bakteriearter kan gjennomføre transformasjon like effektivt</span>
+    </label>
+  
+    <label class="option" id="opt-4-1">
+      <input type="radio" name="q4" value="1" onchange="selectOption(4, 1)">
+      <span class="option-letter">B.</span>
+      <span>Transformasjon krever en fysisk pilus-bro mellom to celler</span>
+    </label>
+  
+    <label class="option" id="opt-4-2">
+      <input type="radio" name="q4" value="2" onchange="selectOption(4, 2)">
+      <span class="option-letter">C.</span>
+      <span>En 'naturlig kompetent' bakterie tar opp fritt ('nakent') DNA fra omgivelsene, f.eks. fra en oppløst nabocelle</span>
+    </label>
+  
+    <label class="option" id="opt-4-3">
+      <input type="radio" name="q4" value="3" onchange="selectOption(4, 3)">
+      <span class="option-letter">D.</span>
+      <span>Transformasjon skjer kun ved hjelp av bakteriofager</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(4)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-4"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">6</div>
+      <div>Spørsmål 6 av 10</div>
+      <div class="qtag">Transduksjon</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Hva slags rolle kan et virus som infiserer bakterier (en bakteriofag) spille i overføring av DNA mellom bakterier?</div>
+      <div class="qstem">Hvordan skjer transduksjon?</div>
+      <div class="options">
+    <label class="option" id="opt-5-0">
+      <input type="radio" name="q5" value="0" onchange="selectOption(5, 0)">
+      <span class="option-letter">A.</span>
+      <span>En bakteriofag infiserer en celle, integrerer seg (lysogen tilstand), og kan senere ved reaktivering pakke inn bakterielt DNA (inkl. resistensgener) og overføre dette til en ny vertscelle</span>
+    </label>
+  
+    <label class="option" id="opt-5-1">
+      <input type="radio" name="q5" value="1" onchange="selectOption(5, 1)">
+      <span class="option-letter">B.</span>
+      <span>To bakterieceller kobles sammen med en pilus og utveksler plasmid direkte</span>
+    </label>
+  
+    <label class="option" id="opt-5-2">
+      <input type="radio" name="q5" value="2" onchange="selectOption(5, 2)">
+      <span class="option-letter">C.</span>
+      <span>En kompetent celle tar opp fritt DNA fra det omkringliggende miljøet</span>
+    </label>
+  
+    <label class="option" id="opt-5-3">
+      <input type="radio" name="q5" value="3" onchange="selectOption(5, 3)">
+      <span class="option-letter">D.</span>
+      <span>Bakterien muterer spontant i egne gener under DNA-replikasjon</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(5)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-5"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">7</div>
+      <div>Spørsmål 7 av 10</div>
+      <div class="qtag">Mutasjon</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Kan resistens oppstå uten at bakterien får DNA fra noen andre i det hele tatt?</div>
+      <div class="qstem">Hva er en genotypisk mutasjon i sammenheng med antibiotikaresistens?</div>
+      <div class="options">
+    <label class="option" id="opt-6-0">
+      <input type="radio" name="q6" value="0" onchange="selectOption(6, 0)">
+      <span class="option-letter">A.</span>
+      <span>En reversibel, ikke-genetisk endring som forsvinner når antibiotikumet fjernes</span>
+    </label>
+  
+    <label class="option" id="opt-6-1">
+      <input type="radio" name="q6" value="1" onchange="selectOption(6, 1)">
+      <span class="option-letter">B.</span>
+      <span>En spontan endring i DNA-sekvensen bakterien allerede har i sitt eget genom — en permanent, arvelig endring</span>
+    </label>
+  
+    <label class="option" id="opt-6-2">
+      <input type="radio" name="q6" value="2" onchange="selectOption(6, 2)">
+      <span class="option-letter">C.</span>
+      <span>Overføring av et helt plasmid fra en annen bakterie via pilus</span>
+    </label>
+  
+    <label class="option" id="opt-6-3">
+      <input type="radio" name="q6" value="3" onchange="selectOption(6, 3)">
+      <span class="option-letter">D.</span>
+      <span>Dannelse av biofilm som beskytter bakterien fysisk</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(6)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-6"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">8</div>
+      <div>Spørsmål 8 av 10</div>
+      <div class="qtag">Genotypisk vs. fenotypisk</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Hva er egentlig forskjellen mellom en endring som er 'i DNA-et for godt' og en endring som er midlertidig?</div>
+      <div class="qstem">Hva skiller genotypisk endring fra fenotypisk endring i ervervet resistens?</div>
+      <div class="options">
+    <label class="option" id="opt-7-0">
+      <input type="radio" name="q7" value="0" onchange="selectOption(7, 0)">
+      <span class="option-letter">A.</span>
+      <span>Genotypisk endring er alltid dødelig for bakterien, fenotypisk endring er det aldri</span>
+    </label>
+  
+    <label class="option" id="opt-7-1">
+      <input type="radio" name="q7" value="1" onchange="selectOption(7, 1)">
+      <span class="option-letter">B.</span>
+      <span>Genotypisk endring er permanent og skjer i DNA (mutasjon eller nye gener), mens fenotypisk endring er reversibel og skjer uten at DNA-sekvensen endres (f.eks. indusert enzymproduksjon eller biofilm)</span>
+    </label>
+  
+    <label class="option" id="opt-7-2">
+      <input type="radio" name="q7" value="2" onchange="selectOption(7, 2)">
+      <span class="option-letter">C.</span>
+      <span>Det finnes ingen reell forskjell — begge begrepene betyr det samme</span>
+    </label>
+  
+    <label class="option" id="opt-7-3">
+      <input type="radio" name="q7" value="3" onchange="selectOption(7, 3)">
+      <span class="option-letter">D.</span>
+      <span>Fenotypisk endring overføres alltid til neste generasjon, genotypisk endring gjør det aldri</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(7)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-7"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">9</div>
+      <div>Spørsmål 9 av 10</div>
+      <div class="qtag">Iboende resistens</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter: Er det noen bakterier som 'aldri har vært' følsomme for et gitt antibiotikum — altså uten at noe DNA-endring i det hele tatt har skjedd?</div>
+      <div class="qstem">Hva kjennetegner iboende (naturlig) resistens, i motsetning til ervervet resistens?</div>
+      <div class="options">
+    <label class="option" id="opt-8-0">
+      <input type="radio" name="q8" value="0" onchange="selectOption(8, 0)">
+      <span class="option-letter">A.</span>
+      <span>Den er artsspesifikk, genetisk kodet i hele arten fra utgangspunktet, og er ikke et resultat av eksponering for antibiotika</span>
+    </label>
+  
+    <label class="option" id="opt-8-1">
+      <input type="radio" name="q8" value="1" onchange="selectOption(8, 1)">
+      <span class="option-letter">B.</span>
+      <span>Den oppstår kun via konjugasjon mellom to følsomme bakterier</span>
+    </label>
+  
+    <label class="option" id="opt-8-2">
+      <input type="radio" name="q8" value="2" onchange="selectOption(8, 2)">
+      <span class="option-letter">C.</span>
+      <span>Den er alltid reversibel og forsvinner etter noen få generasjoner</span>
+    </label>
+  
+    <label class="option" id="opt-8-3">
+      <input type="radio" name="q8" value="3" onchange="selectOption(8, 3)">
+      <span class="option-letter">D.</span>
+      <span>Den skyldes alltid opptak av et R-plasmid</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(8)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-8"></div>
+    </div>
+  </div><div class="qcard">
+    <div class="qcard-head">
+      <div class="qnum">10</div>
+      <div>Spørsmål 10 av 10</div>
+      <div class="qtag">Sammenhengen</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 Diskuter til slutt som gruppe: Sett de tre mekanismene for horisontal genoverføring (konjugasjon, transformasjon, transduksjon) opp mot hverandre — hva er hovedforskjellen i hvordan DNA-et 'kommer inn' i mottakercellen?</div>
+      <div class="qstem">Hvilket alternativ oppsummerer hovedforskjellen mellom konjugasjon, transformasjon og transduksjon korrekt?</div>
+      <div class="options">
+    <label class="option" id="opt-9-0">
+      <input type="radio" name="q9" value="0" onchange="selectOption(9, 0)">
+      <span class="option-letter">A.</span>
+      <span>Konjugasjon: DNA overføres via direkte cellekontakt (pilus). Transformasjon: opptak av fritt DNA fra miljøet. Transduksjon: DNA overføres via en bakteriofag som vektor</span>
+    </label>
+  
+    <label class="option" id="opt-9-1">
+      <input type="radio" name="q9" value="1" onchange="selectOption(9, 1)">
+      <span class="option-letter">B.</span>
+      <span>Alle tre mekanismene krever at bakterien først dør og sprekker</span>
+    </label>
+  
+    <label class="option" id="opt-9-2">
+      <input type="radio" name="q9" value="2" onchange="selectOption(9, 2)">
+      <span class="option-letter">C.</span>
+      <span>Alle tre mekanismene er identiske og brukes om hverandre i faglitteraturen</span>
+    </label>
+  
+    <label class="option" id="opt-9-3">
+      <input type="radio" name="q9" value="3" onchange="selectOption(9, 3)">
+      <span class="option-letter">D.</span>
+      <span>Konjugasjon og transduksjon krever begge naturlig kompetanse, mens transformasjon krever en pilus</span>
+    </label>
+  </div>
+      <button class="discuss-btn" onclick="revealAnswer(9)">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-9"></div>
+    </div>
+  </div></div>
+
+</div>
+
+<footer>
+  <div class="submit-card">
+    <h2>Ferdig diskutert?</h2>
+    <p>Send en oppsummering av gruppens svar og eventuelle kommentarer til foreleser.</p>
+    <textarea id="comments" placeholder="Valgfrie kommentarer eller spørsmål til plenum..." style="width:100%; max-width:500px; height:70px; padding:10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; font-size:13.5px;"></textarea><br>
+    <button class="send-btn" onclick="sendAnswers()">✉️ Send svar til foreleser</button>
+    <div class="small-note">Åpner e-postklienten din adressert til jubayer.hossain@nord.no med gruppens svar ferdig utfylt.</div>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    tag: "Kromosom",
+    lead: "Diskuter: Hva vet dere om hvordan DNA er organisert inne i en bakteriecelle, sammenlignet med i en menneskecelle?",
+    stem: "Hva kjennetegner det bakterielle kromosomet hos de fleste bakterier?",
+    options: [
+      "Lineært, pakket med histoner, ligger i en membranbundet kjerne",
+      "Sirkulært, dobbelttrådet DNA, superkveilet, ligger fritt i cytoplasma (nukleoid) uten kjernemembran",
+      "Består av RNA og finnes kun i ribosomene",
+      "Lineært og alltid identisk hos alle bakteriearter"
+    ],
+    correct: 1,
+    explain: [
+      "Feil. Histoner og kjernemembran er kjennetegn ved eukaryote celler (mennesker), ikke bakterier (prokaryoter). Bakterielt DNA er ikke pakket med histoner på samme måte.",
+      "Riktig! Det bakterielle kromosomet er typisk ett sirkulært, dobbelttrådet DNA-molekyl som er superkveilet (supercoiled) for å få plass, og det ligger fritt i cytoplasma i et område kalt nukleoiden — bakterier mangler kjernemembran.",
+      "Feil. Ribosomer inneholder rRNA og protein, men er ikke arvematerialet. Kromosomet er DNA, ikke RNA.",
+      "Feil. Kromosomet varierer i størrelse og genetisk innhold mellom arter og til og med mellom stammer av samme art."
+    ]
+  },
+  {
+    tag: "Plasmider",
+    lead: "Diskuter: Utover selve kromosomet — vet dere om bakterier kan ha annet DNA også? Hva kan det brukes til?",
+    stem: "Hva er et plasmid?",
+    options: [
+      "Et lite, ofte sirkulært DNA-molekül atskilt fra kromosomet, som kan replikere uavhengig og bære tilleggsgener (f.eks. resistensgener)",
+      "Den delen av kromosomet som koder for ribosomale proteiner",
+      "Et protein som pakker bakterielt DNA",
+      "Et virus som alltid dreper bakterien det infiserer"
+    ],
+    correct: 0,
+    explain: [
+      "Riktig! Plasmider er ekstrakromosomale, ofte sirkulære DNA-molekyler som replikerer uavhengig av kromosomet. De er ikke essensielle for overlevelse under normale forhold, men kan gi fordeler som antibiotikaresistens (R-plasmider) eller evne til konjugasjon (F-plasmid).",
+      "Feil. Ribosomale gener ligger normalt på selve kromosomet, ikke på plasmider spesifikt.",
+      "Feil. Dette beskriver ikke et plasmid — plasmider er DNA, ikke protein.",
+      "Feil. Dette beskriver en lytisk bakteriofag, ikke et plasmid. Plasmider er ikke virus."
+    ]
+  },
+  {
+    tag: "Horisontal genoverføring",
+    lead: "Diskuter: Hvordan tror dere en bakterie kan få 'nye egenskaper' — for eksempel resistens — uten at det skjer via vanlig celledeling (foreldre til avkom)?",
+    stem: "Hva kalles overføring av genetisk materiale mellom bakterier som ikke er mor-datter (dvs. ikke via vanlig celledeling)?",
+    options: [
+      "Vertikal genoverføring",
+      "Horisontal genoverføring",
+      "Translasjon",
+      "Replikasjon"
+    ],
+    correct: 1,
+    explain: [
+      "Feil. Vertikal genoverføring er overføring fra mor- til dattercelle ved vanlig celledeling — det er IKKE dette spørsmålet spør om.",
+      "Riktig! Horisontal genoverføring (HGT) er overføring av DNA mellom bakterier som ikke er i en foreldre-avkom-relasjon. De tre hovedmekanismene er konjugasjon, transformasjon og transduksjon — dette er en sentral driver bak spredning av antibiotikaresistens.",
+      "Feil. Translasjon er prosessen der ribosomer lager protein fra mRNA — ikke overføring av DNA mellom celler.",
+      "Feil. Replikasjon er kopiering av DNA før celledeling, det beskriver ikke overføring mellom bakterier."
+    ]
+  },
+  {
+    tag: "Konjugasjon",
+    lead: "Diskuter: Se for dere to bakterieceller som fysisk kobles sammen med en liten 'bro'. Hva slags DNA tror dere overføres, og hva kalles broen?",
+    stem: "Hva karakteriserer konjugasjon som mekanisme for genoverføring?",
+    options: [
+      "Opptak av fritt DNA fra omgivelsene av en 'kompetent' celle",
+      "Overføring av DNA via en bakteriofag som pakker inn bakterielt DNA",
+      "Direkte overføring av plasmid-DNA (f.eks. F-plasmid) fra en donorcelle til en mottakercelle via en pilus",
+      "Spontan mutasjon i kromosomalt DNA under replikasjon"
+    ],
+    correct: 2,
+    explain: [
+      "Feil. Dette beskriver transformasjon, ikke konjugasjon.",
+      "Feil. Dette beskriver transduksjon, ikke konjugasjon.",
+      "Riktig! Ved konjugasjon danner F-plasmidet en konjugasjonsbro (pilus) mellom donor og mottaker. DNA-polymerase syntetiserer en ny DNA-tråd ('rolling circle'), og en kopi av plasmidet overføres. Resultatet er at både donor og mottaker ender opp som F⁺-celler.",
+      "Feil. Dette beskriver en genotypisk mutasjon, ikke konjugasjon — konjugasjon handler om overføring av eksisterende plasmid-DNA mellom celler, ikke om at nytt DNA oppstår spontant."
+    ]
+  },
+  {
+    tag: "Transformasjon",
+    lead: "Diskuter: Hva om en bakteriecelle dør og sprekker — kan naboceller 'plukke opp' DNA-biter fra omgivelsene?",
+    stem: "Hvilket utsagn beskriver transformasjon korrekt?",
+    options: [
+      "Alle bakteriearter kan gjennomføre transformasjon like effektivt",
+      "Transformasjon krever en fysisk pilus-bro mellom to celler",
+      "En 'naturlig kompetent' bakterie tar opp fritt ('nakent') DNA fra omgivelsene, f.eks. fra en oppløst nabocelle",
+      "Transformasjon skjer kun ved hjelp av bakteriofager"
+    ],
+    correct: 2,
+    explain: [
+      "Feil. Naturlig kompetanse (evnen til å ta opp fritt DNA) finnes kun hos noen få slekter, f.eks. Streptococcus, Neisseria, Helicobacter og Acinetobacter — ikke hos alle bakterier.",
+      "Feil. Det er konjugasjon som krever en pilus-bro mellom to celler, ikke transformasjon.",
+      "Riktig! Transformasjon er opptak av 'naken' (fri) DNA fra omgivelsene inn i en naturlig kompetent celle. Dette er klinisk relevant, blant annet ved penicillin-/amoksicillinresistens hos S. pneumoniae og gonokokker.",
+      "Feil. Bakteriofager er involvert i transduksjon, ikke transformasjon."
+    ]
+  },
+  {
+    tag: "Transduksjon",
+    lead: "Diskuter: Hva slags rolle kan et virus som infiserer bakterier (en bakteriofag) spille i overføring av DNA mellom bakterier?",
+    stem: "Hvordan skjer transduksjon?",
+    options: [
+      "En bakteriofag infiserer en celle, integrerer seg (lysogen tilstand), og kan senere ved reaktivering pakke inn bakterielt DNA (inkl. resistensgener) og overføre dette til en ny vertscelle",
+      "To bakterieceller kobles sammen med en pilus og utveksler plasmid direkte",
+      "En kompetent celle tar opp fritt DNA fra det omkringliggende miljøet",
+      "Bakterien muterer spontant i egne gener under DNA-replikasjon"
+    ],
+    correct: 0,
+    explain: [
+      "Riktig! Ved transduksjon går bakteriofagen i en lysogen (dvormant) tilstand med DNA integrert i vertskromosomet. Ved reaktivering kan fagen ved en feil pakke inn bakterielt DNA istedenfor eget fag-DNA, og overføre dette til en ny vert. Et viktig eksempel er overføring av β-laktamasegener mellom stammer av Staphylococcus aureus.",
+      "Feil. Dette beskriver konjugasjon.",
+      "Feil. Dette beskriver transformasjon.",
+      "Feil. Dette beskriver en genotypisk mutasjon, ikke overføring av DNA mellom celler via en bakteriofag."
+    ]
+  },
+  {
+    tag: "Mutasjon",
+    lead: "Diskuter: Kan resistens oppstå uten at bakterien får DNA fra noen andre i det hele tatt?",
+    stem: "Hva er en genotypisk mutasjon i sammenheng med antibiotikaresistens?",
+    options: [
+      "En reversibel, ikke-genetisk endring som forsvinner når antibiotikumet fjernes",
+      "En spontan endring i DNA-sekvensen bakterien allerede har i sitt eget genom — en permanent, arvelig endring",
+      "Overføring av et helt plasmid fra en annen bakterie via pilus",
+      "Dannelse av biofilm som beskytter bakterien fysisk"
+    ],
+    correct: 1,
+    explain: [
+      "Feil. Dette beskriver en fenotypisk endring (f.eks. indusert β-laktamase), som er reversibel og ikke innebærer en permanent DNA-endring — motsatt av en mutasjon.",
+      "Riktig! Mutasjon i egne gener er en genotypisk (permanent, DNA-basert) endring — en spontan forandring i sekvensen bakterien allerede har. Dette er én av to hovedveier til ervervet resistens (den andre er erverving av nye gener via horisontal genoverføring).",
+      "Feil. Dette er horisontal genoverføring (konjugasjon), ikke mutasjon — det handler om å motta nytt genmateriale, ikke om at eget DNA endres spontant.",
+      "Feil. Biofilmvekst er en fenotypisk, reversibel resistensmekanisme og innebærer ingen endring i DNA-sekvensen."
+    ]
+  },
+  {
+    tag: "Genotypisk vs. fenotypisk",
+    lead: "Diskuter: Hva er egentlig forskjellen mellom en endring som er 'i DNA-et for godt' og en endring som er midlertidig?",
+    stem: "Hva skiller genotypisk endring fra fenotypisk endring i ervervet resistens?",
+    options: [
+      "Genotypisk endring er alltid dødelig for bakterien, fenotypisk endring er det aldri",
+      "Genotypisk endring er permanent og skjer i DNA (mutasjon eller nye gener), mens fenotypisk endring er reversibel og skjer uten at DNA-sekvensen endres (f.eks. indusert enzymproduksjon eller biofilm)",
+      "Det finnes ingen reell forskjell — begge begrepene betyr det samme",
+      "Fenotypisk endring overføres alltid til neste generasjon, genotypisk endring gjør det aldri"
+    ],
+    correct: 1,
+    explain: [
+      "Feil. Verken genotypisk eller fenotypisk endring er nødvendigvis dødelig — begge kan gi bakterien en overlevelsesfordel mot antibiotika.",
+      "Riktig! Genotypisk endring (mutasjon eller erverving av nye gener) er permanent forankret i DNA-sekvensen. Fenotypisk endring (som biofilmvekst eller indusert β-laktamase) er reversibel og innebærer ingen varig endring i DNA.",
+      "Feil. Det er en viktig og reell forskjell, særlig klinisk — genotypisk resistens er stabil og arves, fenotypisk kan forsvinne når stimulus (f.eks. antibiotikumet) fjernes.",
+      "Feil. Det motsatte er tilfellet: det er nettopp genotypiske (DNA-baserte) endringer som er arvelige og overføres til avkom, ikke fenotypiske."
+    ]
+  },
+  {
+    tag: "Iboende resistens",
+    lead: "Diskuter: Er det noen bakterier som 'aldri har vært' følsomme for et gitt antibiotikum — altså uten at noe DNA-endring i det hele tatt har skjedd?",
+    stem: "Hva kjennetegner iboende (naturlig) resistens, i motsetning til ervervet resistens?",
+    options: [
+      "Den er artsspesifikk, genetisk kodet i hele arten fra utgangspunktet, og er ikke et resultat av eksponering for antibiotika",
+      "Den oppstår kun via konjugasjon mellom to følsomme bakterier",
+      "Den er alltid reversibel og forsvinner etter noen få generasjoner",
+      "Den skyldes alltid opptak av et R-plasmid"
+    ],
+    correct: 0,
+    explain: [
+      "Riktig! Iboende resistens er til stede fra utgangspunktet hos hele arten — den er ikke en respons på eksponering og ikke en 'endring' i egentlig forstand. Et klassisk eksempel er Mycoplasma spp., som mangler peptidoglykan og derfor er naturlig resistent mot celleveggsyntesehemmere som penicillin.",
+      "Feil. Konjugasjon er en mekanisme for ervervet resistens (erverving av nye gener), ikke iboende resistens.",
+      "Feil. Iboende resistens er stabil og artsspesifikk — den forsvinner ikke over generasjoner, i motsetning til enkelte fenotypiske, reversible endringer.",
+      "Feil. R-plasmider er knyttet til ervervet resistens via horisontal genoverføring, ikke til iboende (naturlig) resistens som er genetisk fastlagt i arten."
+    ]
+  },
+  {
+    tag: "Sammenhengen",
+    lead: "Diskuter til slutt som gruppe: Sett de tre mekanismene for horisontal genoverføring (konjugasjon, transformasjon, transduksjon) opp mot hverandre — hva er hovedforskjellen i hvordan DNA-et 'kommer inn' i mottakercellen?",
+    stem: "Hvilket alternativ oppsummerer hovedforskjellen mellom konjugasjon, transformasjon og transduksjon korrekt?",
+    options: [
+      "Konjugasjon: DNA overføres via direkte cellekontakt (pilus). Transformasjon: opptak av fritt DNA fra miljøet. Transduksjon: DNA overføres via en bakteriofag som vektor",
+      "Alle tre mekanismene krever at bakterien først dør og sprekker",
+      "Alle tre mekanismene er identiske og brukes om hverandre i faglitteraturen",
+      "Konjugasjon og transduksjon krever begge naturlig kompetanse, mens transformasjon krever en pilus"
+    ],
+    correct: 0,
+    explain: [
+      "Riktig! Dette oppsummerer kjernen i de tre mekanismene: konjugasjon = direkte kontakt via pilus/plasmidoverføring, transformasjon = opptak av naken DNA fra omgivelsene (krever kompetanse), transduksjon = DNA fraktes inn med en bakteriofag som 'vektor'.",
+      "Feil. Kun transformasjon involverer typisk DNA fra en oppløst (død) celle. Konjugasjon skjer mellom to levende celler, og transduksjon involverer en levende vertscelle infisert av fag.",
+      "Feil. Dette er tre distinkte mekanismer med ulike krav (cellekontakt, kompetanse, viral vektor) og bør ikke forveksles i eksamenssammenheng.",
+      "Feil. Byttet om: det er transformasjon som krever naturlig kompetanse, og konjugasjon som krever en pilus — ikke omvendt."
+    ]
+  }
+];
+
+const container = document.getElementById('questions');
+const answered = new Array(questions.length).fill(null);
+
+questions.forEach((q, i) => {
+  const card = document.createElement('div');
+  card.className = 'qcard';
+
+  const letters = ['A','B','C','D'];
+  const optionsHtml = q.options.map((opt, j) => `
+    <label class="option" id="opt-${i}-${j}">
+      <input type="radio" name="q${i}" value="${j}" onchange="selectOption(${i}, ${j})">
+      <span class="option-letter">${letters[j]}.</span>
+      <span>${opt}</span>
+    </label>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="qcard-head">
+      <div class="qnum">${i+1}</div>
+      <div>Spørsmål ${i+1} av 10</div>
+      <div class="qtag">${q.tag}</div>
+    </div>
+    <div class="qbody">
+      <div class="qlead">💬 ${q.lead}</div>
+      <div class="qstem">${q.stem}</div>
+      <div class="options">${optionsHtml}</div>
+      <button class="discuss-btn" onclick="revealAnswer(${i})">Vis fasit og forklaring</button>
+      <div class="feedback" id="feedback-${i}"></div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function selectOption(qi, oi){
+  answered[qi] = oi;
+  document.querySelectorAll(`[id^="opt-${qi}-"]`).forEach(el => el.classList.remove('selected'));
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress(){
+  const count = answered.filter(a => a !== null).length;
+  document.getElementById('progressBar').style.width = (count/questions.length*100) + '%';
+  document.getElementById('progressLabel').textContent = count + ' av 10 besvart';
+}
+
+function revealAnswer(qi){
+  const q = questions[qi];
+  const fb = document.getElementById(`feedback-${qi}`);
+  const letters = ['A','B','C','D'];
+  const chosen = answered[qi];
+
+  let summaryHtml = '';
+  if(chosen === null){
+    summaryHtml = `<div class="feedback-summary none">Dere har ikke markert et svar ennå — riktig svar er <b>${letters[q.correct]}</b>. Se forklaringene under.</div>`;
+  } else if(chosen === q.correct){
+    summaryHtml = `<div class="feedback-summary correct">✅ Riktig! Dere valgte ${letters[chosen]}.</div>`;
+  } else {
+    summaryHtml = `<div class="feedback-summary wrong">❌ Ikke helt — dere valgte ${letters[chosen]}, riktig svar er ${letters[q.correct]}.</div>`;
+  }
+
+  let altsHtml = q.options.map((opt, j) => `
+    <div class="altbox ${j===q.correct ? 'right':'wrong'}">
+      <b>${letters[j]}${j===q.correct ? ' ✓ (riktig)':''}:</b> ${q.explain[j]}
+    </div>
+  `).join('');
+
+  fb.innerHTML = summaryHtml + altsHtml;
+  fb.classList.add('shown');
+}
+
+function sendAnswers(){
+  const group = document.getElementById('groupname').value || '(gruppenavn ikke oppgitt)';
+  const comments = document.getElementById('comments').value || '(ingen kommentarer)';
+  const letters = ['A','B','C','D'];
+
+  let body = `Gruppe: ${group}\n\nSVAR PÅ BAKTERIELT ARVEMATERIALE-OPPGAVEN:\n\n`;
+  questions.forEach((q, i) => {
+    const chosen = answered[i];
+    const chosenText = chosen === null ? 'Ikke besvart' : `${letters[chosen]} (${q.options[chosen]})`;
+    const correctText = `${letters[q.correct]} (${q.options[q.correct]})`;
+    body += `${i+1}. ${q.stem}\nGruppens svar: ${chosenText}\nFasit: ${correctText}\n\n`;
+  });
+  body += `Kommentarer fra gruppen:\n${comments}\n`;
+
+  const subject = encodeURIComponent(`FAR1018 — Svar fra ${group} — Bakterielt Arvemateriale`);
+  const mailBody = encodeURIComponent(body);
+  window.location.href = `mailto:jubayer.hossain@nord.no?subject=${subject}&body=${mailBody}`;
+}
+</script>
+
+
+
+</body></html>
